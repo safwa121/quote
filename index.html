@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quote of the Day</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fdf6e3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 400px;
+    }
+    blockquote {
+      font-size: 1.2em;
+      margin: 20px 0;
+      font-style: italic;
+    }
+    .author {
+      color: #555;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 5px;
+      background: #007bff;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Quote of the Day</h1>
+    <blockquote id="quote">Click the button to see a quote.</blockquote>
+    <div id="author" class="author"></div>
+    <button onclick="showQuote()">New Quote</button>
+  </div>
+
+  <script>
+    const QUOTES = [
+      { text: "Be yourself; everyone else is already taken.", author: "Oscar Wilde" },
+      { text: "I'm selfish, impatient and a little insecure...", author: "Marilyn Monroe" },
+      { text: "Two things are infinite: the universe and human stupidity.", author: "Albert Einstein" },
+      { text: "So many books, so little time.", author: "Frank Zappa" },
+      { text: "A room without books is like a body without a soul.", author: "Marcus Tullius Cicero" }
+    ];
+
+    let shuffled = [];
+    let index = 0;
+
+    // دالة لخلط الاقتباسات بدون تكرار (Fisher-Yates)
+    function shuffleQuotes() {
+      shuffled = [...QUOTES];
+      for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+      }
+      index = 0;
+    }
+
+    // دالة لعرض اقتباس جديد
+    function showQuote() {
+      if (index >= shuffled.length) {
+        shuffleQuotes(); // لو خلصوا كلهم، نبدأ دورة جديدة
+      }
+      const q = shuffled[index++];
+      document.getElementById("quote").textContent = `"${q.text}"`;
+      document.getElementById("author").textContent = `— ${q.author}`;
+    }
+
+    // أول ما الصفحة تفتح
+    shuffleQuotes();
+    showQuote();
+  </script>
+</body>
+</html>
+
